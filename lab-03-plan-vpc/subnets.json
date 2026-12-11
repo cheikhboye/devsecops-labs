@@ -1,0 +1,13 @@
+{
+  "vpc_cidr": "10.0.0.0/16",
+  "zones": ["a", "b"],
+  "tiers": ["public", "app", "data"],
+  "subnets": [
+    {"name": "public-a", "az": "a", "tier": "public", "cidr": "10.0.0.0/24",  "role": "Load balancer, NAT Gateway"},
+    {"name": "public-b", "az": "b", "tier": "public", "cidr": "10.0.1.0/24",  "role": "Load balancer, NAT Gateway"},
+    {"name": "app-a",    "az": "a", "tier": "app",    "cidr": "10.0.10.0/24", "role": "API Spring Boot"},
+    {"name": "app-b",    "az": "b", "tier": "app",    "cidr": "10.0.11.0/24", "role": "API Spring Boot"},
+    {"name": "data-a",   "az": "a", "tier": "data",   "cidr": "10.0.20.0/24", "role": "PostgreSQL, Redis"},
+    {"name": "data-b",   "az": "b", "tier": "data",   "cidr": "10.0.21.0/24", "role": "PostgreSQL, Redis"}
+  ]
+}
