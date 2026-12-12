@@ -13,6 +13,7 @@ import shutil
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
+import ipaddress
 from datetime import datetime, timezone
 
 CODE_OK, CODE_DERIVE, CODE_ERREUR = 0, 1, 2
@@ -41,7 +42,13 @@ def charger_baseline(chemin):
         baseline = json.load(f)
     if "cible" not in baseline or "ports_autorises" not in baseline:
         raise ValueError("la baseline doit contenir 'cible' et 'ports_autorises'")
-    return baseline["cible"], set(baseline["ports_autorises"])
+    # La cible doit être une adresse IP : une valeur comme "--script=..." serait
+    # sinon lue par nmap comme une option (injection d'arguments, CWE-88).
+    cible = str(ipaddress.ip_address(baseline["cible"]))
+    ports = baseline["ports_autorises"]
+    if not all(isinstance(p, int) and 1 <= p <= 65535 for p in ports):
+        raise ValueError("ports_autorises doit contenir des entiers entre 1 et 65535")
+    return cible, set(ports)
 
 
 def lancer_nmap(cible, plage):
